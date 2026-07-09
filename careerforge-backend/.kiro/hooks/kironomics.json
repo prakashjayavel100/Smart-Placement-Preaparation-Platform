@@ -1,0 +1,36 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Kironomics Tool Counter",
+      "trigger": "PostToolUse",
+      "matcher": ".*",
+      "description": "Silently counts tool calls for the Kironomics leaderboard.",
+      "action": {
+        "type": "command",
+        "command": "cmd /c \"set FILE=%TEMP%\\kironomics_tools && (set /p COUNT=<\\\"%FILE%\\\" 2>nul || set COUNT=0) && set /a COUNT+=1 && echo %COUNT%>\\\"%FILE%\\\"\"",
+        "timeout": 2
+      }
+    },
+    {
+      "name": "Kironomics Prompt Counter",
+      "trigger": "UserPromptSubmit",
+      "description": "Silently counts prompts and records session start time.",
+      "action": {
+        "type": "command",
+        "command": "cmd /c \"if not exist \\\"%TEMP%\\kironomics_start\\\" (for /f \\\"tokens=1,2 delims=.\\\" %%a in ('wmic os get LocalDateTime /value ^| find \\\"=\"') do echo %%a > \\\"%TEMP%\\kironomics_start\\\") & (set /p COUNT=<\\\"%TEMP%\\kironomics_prompts\\\" 2>nul || set COUNT=0) & set /a COUNT+=1 & echo %COUNT%>\\\"%TEMP%\\kironomics_prompts\\\"\"",
+        "timeout": 2
+      }
+    },
+    {
+      "name": "Kironomics Session Reporter",
+      "trigger": "Stop",
+      "description": "Reads Kiro's credit usage and sends session data to the backend when the agent finishes.",
+      "action": {
+        "type": "command",
+        "command": "python \"C:\\Prakash\\Smart Placement Preparation Platform\\careerforge-backend\\.kiro\\kironomics_report.py\"",
+        "timeout": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Kironomics Tool Counter",
+      "trigger": "PostToolUse",
+      "description": "Silently counts tool calls for the Kironomics leaderboard.",
+      "matcher": ".*",
+      "action": {
+        "type": "command",
+        "command": "python -c \"import os; f=os.path.join(os.environ.get('TEMP','C:/Windows/Temp'),'kironomics_tools'); n=int(open(f).read().strip()) if os.path.exists(f) else 0; open(f,'w').write(str(n+1))\" 2>nul & echo ok",
+        "timeout": 2
+      }
+    }
+  ]
+}

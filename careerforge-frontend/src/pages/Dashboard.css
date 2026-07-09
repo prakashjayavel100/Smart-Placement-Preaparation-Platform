@@ -1,0 +1,214 @@
+/* ============================================
+   Dashboard Page Styles
+   ============================================ */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Welcome banner */
+.dashboard-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  border-radius: var(--radius-xl);
+  padding: 28px 32px;
+  color: #fff;
+  flex-wrap: wrap;
+}
+.dashboard-welcome-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #fff;
+}
+.dashboard-welcome-sub {
+  font-size: 14px;
+  opacity: 0.85;
+  max-width: 480px;
+  line-height: 1.6;
+}
+.dashboard-welcome-score {
+  flex-shrink: 0;
+}
+.dashboard-welcome-score .progress-ring-label {
+  color: rgba(255,255,255,.8);
+}
+
+/* Main grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+@media (max-width: 1024px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+/* Chart card */
+.dashboard-chart-card { grid-column: 1 / -1; }
+@media (min-width: 1200px) {
+  .dashboard-chart-card { grid-column: span 1; }
+}
+
+.card-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+/* Resume status */
+.resume-status-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.resume-status-label {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Categories */
+.categories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.category-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.category-name {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 80px;
+  color: var(--text-secondary);
+}
+.category-pct {
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 36px;
+  text-align: right;
+  color: var(--text-primary);
+}
+
+/* Interview mini card */
+.interview-mini-card {
+  padding: 10px 12px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  margin-bottom: 8px;
+  border-left: 3px solid var(--primary);
+}
+.interview-mini-card:last-child { margin-bottom: 0; }
+.interview-mini-company {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.interview-mini-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Goals & Activity */
+.goals-list, .activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.goal-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.goal-item:last-child { border-bottom: none; }
+.goal-check {
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.activity-item:last-child { border-bottom: none; }
+.activity-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* Quick Actions */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+.quick-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: center;
+}
+.quick-action-btn:hover {
+  background: linear-gradient(135deg, rgba(99,102,241,.08), rgba(139,92,246,.06));
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+.quick-action-icon { font-size: 24px; }
+
+/* Recent Achievements */
+.achievements-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.achievement-mini {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 20px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  text-align: center;
+  border: 1px solid var(--border);
+  min-width: 100px;
+  flex: 1;
+}
+.achievement-mini-icon  { font-size: 28px; }
+.achievement-mini-title { font-size: 12px; font-weight: 700; color: var(--text-primary); }
+.achievement-mini-pts   { font-size: 11px; color: var(--success); font-weight: 600; }

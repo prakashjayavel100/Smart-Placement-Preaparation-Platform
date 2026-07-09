@@ -1,0 +1,34 @@
+# Node
+node_modules/
+dist/
+build/
+
+# React
+.vite/
+
+# Spring Boot
+target/
+*.log
+*.class
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+
+# Kiro
+.kiro/
+
+# Maven
+.mvn/
+
+# Temporary
+*.tmp
+*.cache
